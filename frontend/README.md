@@ -2,9 +2,10 @@
 
 ## Connect to the backend
 
-The shortener form sends `POST /api/shorten` to the URL in `VITE_API_URL`.
-For local development it defaults to `http://localhost:3000`. Set
-`VITE_API_URL` when the backend is hosted elsewhere; this value is included at
+The shortener form sends `POST /api/shorten`. In local development it defaults
+to `http://localhost:3000`; in production it uses the current origin, which
+allows Vercel to route the request to the backend service. Set `VITE_API_URL`
+only when the API is hosted at a different origin; Vite includes this value at
 build time, so rebuild the frontend after changing it.
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.

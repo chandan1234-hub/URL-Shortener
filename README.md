@@ -27,9 +27,18 @@ docker compose up --build
 ```
 
 Open the frontend at <http://localhost:5173>. The API is available at
-<http://localhost:3000>. The frontend uses `http://localhost:3000` by default;
-to target another API origin, set `VITE_API_URL` to a URL reachable by the
-browser and rebuild the frontend with `docker compose up --build`.
+<http://localhost:3000>. The frontend uses `http://localhost:3000` by default
+in local development. To target another API origin, set `VITE_API_URL` to a
+URL reachable by the browser and rebuild the frontend with
+`docker compose up --build`.
+
+## Deploy on Vercel
+
+The root `vercel.json` configures the `backend` Express service and `frontend`
+Vite service. `/api/*` requests and 8-character short-link paths route to the
+backend; all other paths route to the frontend. Set `DATABASE_URL` in the
+Vercel project environment for short URL creation and redirects. The frontend
+uses the same origin for API requests in production.
 
 The API health check can pass without `DATABASE_URL`, but creating or resolving
 short URLs will fail until the database is configured.
