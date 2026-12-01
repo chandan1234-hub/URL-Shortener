@@ -7,22 +7,21 @@ PostgreSQL storage through Prisma.
 
 Docker Compose starts the frontend and API. Short URL creation and redirects
 require an existing PostgreSQL 15+ database provisioned with the schema
-expected by the backend; Compose does not create one. Set `DATABASE_URL` in the
-environment before starting the stack. It must use a hostname reachable from
-inside the backend container. For a database running on the host with Docker
-Desktop, use `host.docker.internal` instead of `localhost`.
+expected by the backend; Compose does not create one. Configure the backend
+environment in `backend/.env` before starting the stack. The file is not tracked
+by Git. Set `DATABASE_URL` to a connection string using a hostname reachable
+from inside the backend container. For a database running on the host with
+Docker Desktop, use `host.docker.internal` instead of `localhost`.
 
-In PowerShell:
+For example, add this to `backend/.env`:
 
-```powershell
-$env:DATABASE_URL = "postgresql://user:password@host.docker.internal:5432/shortener"
-docker compose up --build
+```dotenv
+DATABASE_URL=postgresql://user:password@host.docker.internal:5432/shortener
 ```
 
-In Bash:
+Then start the stack:
 
 ```sh
-export DATABASE_URL="postgresql://user:password@db-host:5432/shortener"
 docker compose up --build
 ```
 

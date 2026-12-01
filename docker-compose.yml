@@ -2,14 +2,13 @@ services:
   backend:
     build:
       context: ./backend
+    env_file:
+      - ./backend/.env
     ports:
       - "3000:3000"
     environment:
       PORT: "3000"
       HOST: "0.0.0.0"
-      # Required for creating and resolving short URLs; point this at your own
-      # PostgreSQL 15+ instance. The health endpoint starts without it.
-      DATABASE_URL: ${DATABASE_URL:-}
     healthcheck:
       test:
         [
